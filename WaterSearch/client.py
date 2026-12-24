@@ -9,14 +9,12 @@ The program finds the knownsites where Dog is mentioned and shows the sites with
 Honestly just use wiby over this.
 """
 import random
-import requests
-from bs4 import BeautifulSoup
 import warnings
 from bs4 import XMLParsedAsHTMLWarning
 import time
 import ast
-from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import re
 
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 def clientSTART(search, load, settings):
@@ -41,7 +39,7 @@ def clientSTART(search, load, settings):
             <head>
             <title>Searching for {search}</title>
             </head>
-            <body>
+            <body bgcolor="lightblue">
             <h1>Searching for {search}</h1>
             <h2>Time: {elapsed}</h2>
             <hr>
@@ -61,33 +59,28 @@ def clientSTART(search, load, settings):
         so that I can use threading on it hehe.
         """
         urldatasplit = time.time()
-        url, data = line.split(",", 1)
+        match = re.match(r"^(.*?), (\[.*?\]), (.*?), (.*)$", line)
+
+        if not match:
+            return "brokenURL", "Invalid Record", 0, "Could not parse this entry"
+
+        url, data, title, preview = match.groups()
 
         if settings["devopts"] == "True":
             print("url data split: ", time.time() - urldatasplit)
 
         downloading = time.time()
         links.append(line.split(",", 1)[0])
-        html = requests.get(line.split(",", 1)[0]).text
         score = dict(ast.literal_eval(data)).get(search.lower(), 0)
         if settings["devopts"] == "True":
             print("downloads: ", time.time() - downloading)
         makingpreview = time.time()
-        soup = BeautifulSoup(html, "lxml")
-        text = soup.get_text(" ", strip=True)
-        preview = text[:30]
-        if len(text) > 30:
-            preview += "..."
-        else:
-            pass
+
         if settings["devopts"] == "True":
             print("preview: ", time.time() - makingpreview)
         previews.append(preview)
         makingtitle = time.time()
-        if soup.title and soup.title.string:
-            title = soup.title.string
-        else:
-            title = urlparse(url).netloc.replace("www.", "")
+
         if settings["devopts"] == "True":
             print("title:", time.time() - makingtitle)
         return url, title, score, preview
@@ -123,8 +116,8 @@ def clientSTART(search, load, settings):
         <html>
         <head>
         <title>{search}</title>
-        <body>
-        <h1>Wf-Search query: {search}</h1>
+        <body bgcolor="lightblue">
+        <h1><img src="images/waterfish.png" alt="Water-Fish Logo" width="48" height="48">  Wf-Search query: {search}</h1> <br>
         <hr>
         <h2>No results found</h2>
         <h3>Try crawling again to know more pages!</h3>
@@ -137,7 +130,7 @@ def clientSTART(search, load, settings):
         <li>Then it will ask or confirmation to crawl, type Y if you're willing to do so.</li>
         </ul>
         <p><b>Note:</b> Make sure you use starting point that has no js and ensure that the links in there are mostly html only, as you may know wf and it's renderer tkinterweb doesn't have a dedicated js engine</p>
-        <p><b>I recommend crawling around 5 starting url's each one place a max of 30 that'd give you enough pages to work with I believe</b></p>
+        <p><b>I recommend crawling around 5 starting url's each one place a max of 100 that'd give you enough pages to work with I believe</b></p>
         """
         load.load_html(waterFishSearchOut)
         return
@@ -146,9 +139,9 @@ def clientSTART(search, load, settings):
     <head>
     <title>Wf-Search query: {search}</title>
     </head>
-    <body>
-    <h1>Wf-Search query: {search}</h1> <br>
-    <h6>Loaded {str(timesDone)} results in {str(round(timeElapsed))} seconds.</h6>
+    <body bgcolor="lightblue">
+    <h1><img src="images/waterfish.png" alt="Water-Fish Logo" width="48" height="48">  Wf-Search query: {search}</h1> <br>
+    <h6>Loaded {str(timesDone)} results in {timeElapsed:.6f} seconds.</h6>
     """
     for i in range(0, len(results), 10):
         batch = results[i:i + 10]
