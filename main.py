@@ -85,7 +85,7 @@ def homepage():
       </head>
       <body bgcolor="lightblue">
       <center>
-        <h1><a href=https://coolguy158-git.github.io/Water-Fish/>WaterFish</a></h1>
+        <h1><a href="https://coolguy158-git.github.io/Water-Fish/">WaterFish</a></h1>
         <hr>
         <img src="images/waterfish.png" width="300" height="300">
         <hr><br>
