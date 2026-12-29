@@ -125,7 +125,10 @@ def newtab(url=None):
     if len(tabs) >= maxtabs:
         messagebox.showinfo(title="Max tabs", message="Im to lazy to add a scroll thing") # Don't worry im planning to add it
         return
-    frame = HtmlFrame(root)
+    if data["usejs"] == "True":
+        frame = HtmlFrame(root, javascript_enabled=True) # Javascript try hehe, make sure pythonmonkey is installed, and that you trust the page
+    else: # Has very limited js support, and don't worry, none of WaterFish's own stuff uses js
+        frame = HtmlFrame(root, javascript_enabled=False)
     frame.enable_link_clicks = True
     if data["devopts"] == "True":
         frame.config(messages_enabled=True)

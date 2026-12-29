@@ -1,85 +1,59 @@
+<center>
+
 # [WaterFish | One web, one world, one flow](https://coolguy158-git.github.io/Water-Fish/)
 
----
-
 ![WaterFish Logo](images/waterfish.png)
+</center>
 
 ---
 
-Water-Fish - lightweight, tkinter based, web browser.
-It is an alternative, experimental web browser made after I heard about the recent privacy discussions about major browsers.
-Made as a way to explore the question "What if...I just make my own browser?".
-It is very privacy focused, and we assure you that:
+## What
 
-1. Water-Fish will not collect and store ANY user data on servers.
-2. Water-Fish will remain fully open-source.
-3. Water-Fish will be free for everyone with access to all features, no premium or pro versions.
-4. Water-Fish will not implement Machine Learning, nor will it collect user data to train AI's.
+**Waterfish** is a simple Python browser I made.
 
-Please do note water fish is currently in ***BETA*** which means there are some lack of features.
-More info below.
+It uses [TkinterWeb](https://github.com/Andereoo/TkinterWeb) as the rendering engine.
 
-Oh btw, the search engine used is [here](https://wiby.me/).
+By, default it uses the [Wiby](https://wiby.me/) search engine.
+This is due to the fact that TkinterWeb only supports older CSS. See: [TkinterWeb support.html](https://web.archive.org/web/20250325123206/http://tkhtml.tcl.tk/support.html)
+
+However, you can also choose to use WaterSearch (By enabling wfsearch to True in settings.txt).
+Using this homemade search engine however requires crawling it yourself, as it runs in your PC locally.
+
+[Read more about WaterSearch](https://github.com/CoolGuy158-Git/Water-Fish/blob/main/WaterSearch.md)
+
+As for JS, you can enable it by changing usejs to True in settings however it is very limited and has some issues (In TkinterWeb's end)
+
+Refer to: [TkinterWeb's Javascript docs](https://tkinterweb.readthedocs.io/en/latest/javascript.html)
 
 ---
 
-## More info
+## Usage
 
-<details>
-<summary>Bugs</summary>
-There are a lot of bugs. First off, you can't really download anything from the browser and, more obviously, there’s no JS support.
-</details>
+WaterFish is  **Hobbyist**, **Experimental** browser.
 
-<details>
-<summary>Lack of</summary>
-It's own actual rendering engine, and full js/css support.
-</details>
+And to be fair I can't really think of a reason why you would use this over Firefox or whatever,
+however, it is fun to just experiment around, and feel that early 2000's web experience (Even tho the developer wasn't alive then, hehe sorry)
 
-<details>
-<summary>Contribute to Water-Fish development</summary>
+And it has cool hidden features, and tools, and stuff that are fun to play with, and may keep you entertained for a few minutes, because lets be honest **Your attention span is COOKED**.
 
-CONTRIBUTING.md is [here](CONTRIBUTING.md).
+You can:
 
-</details>
+- Write HTML pages using its html editor
+- Run internet speed-tests
+- Crawl and make your search engine smarter
+- Mess around with the messy codebase
+- Find Easter eggs
+- And idk try to understand the logs ig, which unironically, LAGS THE BROWSER SO MUCH (Enable devopts to True in settings if you want to try)
 
-## Project Structure (Base dir and wfmodules only)
-```
-Water-Fish/
-├── main.py
-├── README.md
-├── CONTRIBUTING.md
-├── Requirements.txt
-├── info.html
-├── LICENSE
-├── setup.py
-├── InkSquid.md
-├── custmod.md
-├── .gitignore
-├── WaterSearch.md
+---
 
-├── wfmodules/
-│   ├── Welcome.py
-│   ├── secrets.py
-│   ├── history.py
-│   ├── command.py
-│   ├── checkonline.py
-│   ├── startup.py
-│   ├── remora.py
-│   ├── stars.py
-│   ├── reload.py
-│   ├── logger.py
-│   ├── dragndrop.py
-│   ├── mp3play.py
-│   ├── mdrenderer.py
-│   ├── runcustmod.py
-│   ├── overview.py
-│   ├── offgame.py
-│   ├── StatusChecker.py
-│   ├── knotmeter.py
-│   ├── wfsafemode.py
-│   ├── wfsusdetector.py
-```
+## Future plans
 
-**Starting update 3.0 most new features would be added on to wfmodules as main.py file is getting too big and messy**
+There are two major path's i'm envisioning (mostly to experiment)
 
-**Currently, Water-Fish is just a GUI wrapper around tkinterweb, that may change someday with [inksquid](InkSquid.md)**
+a. Either make my own HTML/CSS renderer [The plan has mostly changed, but just read this so you'll understand it a bit](https://github.com/CoolGuy158-Git/Water-Fish/blob/main/InkSquid.md)
+
+b. A more realistic plan: Fork TkinterWeb, and modify it to fit my browser's needs
+
+Ofcourse im not sure if my stupidly low developing skills can actually achieve either of these two,
+but ehh.
