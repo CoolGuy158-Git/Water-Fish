@@ -9,3 +9,4 @@ custmodBETA = False
 wfsearch = False
 safemode = True
 location = False
+usejs = False
