@@ -1,9 +1,6 @@
-<center>
-
 # [WaterFish | One web, one world, one flow](https://coolguy158-git.github.io/Water-Fish/)
 
 ![WaterFish Logo](images/waterfish.png)
-</center>
 
 ---
 
