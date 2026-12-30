@@ -38,6 +38,8 @@ from wfmodules.wfsafemode import safemode
 from wfmodules.wfsusdetector import check
 from wfmodules.htmlEditor import Editor
 from wfmodules.locationDetector import getLoc
+from wfmodules.mp4_player import check_install_and_play
+
 data = {}
 try:
     with open('system/settings.txt', 'r') as file: # Yes it's a txt, why? idk
@@ -119,6 +121,13 @@ def switch(index): # This function handles tab switching as well as highlighting
             tabbtn.config(bg=data['hightabcol']) # High cholesterol
         else:
             tabbtn.config(bg="SystemButtonFace")
+def link_clicked(event):
+    if data["devopts"] == "True":
+        print(f"Clicked: {event}")
+    search.delete(0, tk.END)
+    search.insert(tk.END, f"{event}")
+    searchbutton.invoke() # Why not just load the page instead of invoking the button? Idk this feels cooler
+
 def newtab(url=None):
     global currentframe
 
@@ -126,10 +135,10 @@ def newtab(url=None):
         messagebox.showinfo(title="Max tabs", message="Im to lazy to add a scroll thing") # Don't worry im planning to add it
         return
     if data["usejs"] == "True":
-        frame = HtmlFrame(root, javascript_enabled=True) # Javascript try hehe, make sure pythonmonkey is installed, and that you trust the page
+        frame = HtmlFrame(root, javascript_enabled=True, on_link_click=link_clicked) # Javascript try hehe, make sure pythonmonkey is installed, and that you trust the page
     else: # Has very limited js support, and don't worry, none of WaterFish's own stuff uses js
-        frame = HtmlFrame(root, javascript_enabled=False)
-    frame.enable_link_clicks = True
+        frame = HtmlFrame(root, javascript_enabled=False, on_link_click=link_clicked)
+
     if data["devopts"] == "True":
         frame.config(messages_enabled=True)
     else:
@@ -360,6 +369,11 @@ def loadnoworelse(url): # hehe now I can throw error at your face
             else:
                 currentframe.load_html(homepage())
                 return
+        if data["playvideo"] == "True":
+            if data["devopts"] == "True":
+                print(check_install_and_play(url))
+            else:
+                check_install_and_play(url)
         resetLoader()
         updloadtext()
         ok = checkonline(url, data)

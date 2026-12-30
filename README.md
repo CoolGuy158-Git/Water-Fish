@@ -54,3 +54,11 @@ b. A more realistic plan: Fork TkinterWeb, and modify it to fit my browser's nee
 
 Ofcourse im not sure if my stupidly low developing skills can actually achieve either of these two,
 but ehh.
+
+---
+
+## Notes
+
+- The Security features are not perfect or great as they just perform checks on the url itself, not the page content, same as for Safe Mode
+- When downloading via WfGet you do have to understand that it doesn't perform checks on the files, best it does is check if it's binary and warns you it is
+- For mp4 play (Enable by setting playvideo to True in settings), it downloads the **entire** mp4 file from the site and deletes it after playing rather than streaming it, so make sure to only view small, safe files, and those you have permission to **download**
